@@ -1,0 +1,15 @@
+Gradient checks (finite difference vs. hand-written backward):
+  rmsnorm  dx rel_err=6.37e-10  dg rel_err=4.98e-11
+  linear   dx rel_err=4.91e-10  dW rel_err=2.52e-10
+  swiglu   dx rel_err=1.96e-10  dW_gate rel_err=7.18e-10
+  attn     dx rel_err=7.88e-10  dW_q rel_err=1.44e-08
+  causal-mask leakage into positions <3 after corrupting future: 0.00e+00
+  trunk    block0.W_q   rel_err=7.27e-07
+  trunk    block1.W_down rel_err=3.36e-08
+  trunk    W_embed      rel_err=1.40e-06
+  xent     dlogits rel_err=2.00e-09  (loss=1.9568, count=7)
+  chunked(size=1)  |loss diff|=0.00e+00  dhidden rel_err=1.92e-15  dW rel_err=2.87e-15
+  chunked(size=3)  |loss diff|=0.00e+00  dhidden rel_err=2.77e-14  dW rel_err=3.73e-15
+  chunked(size=4)  |loss diff|=4.44e-16  dhidden rel_err=2.77e-14  dW rel_err=3.73e-15
+  chunked(size=9)  |loss diff|=0.00e+00  dhidden rel_err=2.77e-14  dW rel_err=3.80e-15
+All gradient checks passed.
